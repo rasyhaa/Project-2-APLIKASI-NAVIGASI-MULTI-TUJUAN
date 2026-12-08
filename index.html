@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navigation Graph — Simulasi Rute Terdekat (Struktur Data)</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  
+  <!-- Inter & JetBrains Mono Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- CSS (Dipisah per bagian agar mudah dipelajari) -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/map.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <!-- Header -->
+      <header class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon">
+            <i class="fa-solid fa-route"></i>
+          </div>
+          <div class="brand-info">
+            <h1>Navigation Graph</h1>
+            <p>Simulasi Rute &bull; Tugas Struktur Data</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable Body -->
+      <div class="sidebar-body">
+        
+        <!-- SECTION 1: POINT LOKASI -->
+        <section class="panel-section">
+          <div class="section-title-row">
+            <div>
+              <h2 class="section-heading">Titik Awal &amp; Tujuan</h2>
+              <p class="section-subheading">Pilih 1 titik awal (P1) dan beberapa titik tujuan di peta.</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="btn-add-point" title="Tambah titik baru">
+              <i class="fa-solid fa-plus"></i> Tambah
+            </button>
+          </div>
+
+          <div id="points-container" class="points-stack">
+            <!-- Diisi dinamis oleh ui.js -->
+          </div>
+        </section>
+
+        <!-- SECTION 2: PENGATURAN CARA MENJALANKAN RUTE -->
+        <section class="panel-section">
+          <div class="section-title-row">
+            <div>
+              <h2 class="section-heading">Cara Menjalankan Rute</h2>
+              <p class="section-subheading">Pilih metode urutan kunjungan dari Titik Awal ke semua tujuan.</p>
+            </div>
+          </div>
+
+          <!-- Algorithm Selector Cards -->
+          <div class="algo-options">
+            <!-- Option 1: Sesuai Urutan Titik -->
+            <label class="algo-card active" id="label-algo-sequential">
+              <input type="radio" name="algo_choice" value="sequential" checked>
+              <div class="algo-card-content">
+                <div class="algo-card-header">
+                  <span class="algo-name">1. Sesuai Urutan Titik</span>
+                  <span class="algo-badge secondary">Urutan Input</span>
+                </div>
+                <p class="algo-desc">
+                  Titik tujuan dikunjungi <strong>sesuai urutan yang dimasukkan</strong> (P1 &rarr; P2 &rarr; P3 &rarr; ...), meskipun ada titik berikutnya yang jaraknya lebih dekat.
+                </p>
+              </div>
+            </label>
+
+            <!-- Option 2: Otomatis (Greedy Algorithm) -->
+            <label class="algo-card" id="label-algo-greedy">
+              <input type="radio" name="algo_choice" value="greedy">
+              <div class="algo-card-content">
+                <div class="algo-card-header">
+                  <span class="algo-name">2. Otomatis (Greedy Algorithm)</span>
+                  <span class="algo-badge">Terdekat Dulu</span>
+                </div>
+                <p class="algo-desc">
+                  Urutan input diabaikan. Dari posisi saat ini, aplikasi selalu menuju <strong>tujuan paling dekat lebih dulu</strong> sampai semua tujuan dikunjungi.
+                </p>
+                <div class="algo-example">
+                  <i class="fa-solid fa-circle-info"></i> Logika: Posisi saat ini &rarr; pilih tujuan terdekat yang belum dikunjungi &rarr; ulangi hingga selesai.
+                </div>
+              </div>
+            </label>
+          </div>
+
+          <!-- Opsi Pulang ke Point 1 (Opsional) -->
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <span class="toggle-title">Pulang ke Titik Awal</span>
+              <span class="toggle-desc">Opsional: Setelah semua tujuan dikunjungi, kembali ke P1.</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="check-return-start">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <button id="btn-calculate" class="btn btn-primary w-full mt-3">
+            <i class="fa-solid fa-route"></i> Tampilkan Rute
+          </button>
+        </section>
+
+        <!-- SECTION 3: KONTROL ANIMASI -->
+        <section class="panel-section">
+          <div class="section-title-row">
+            <div>
+              <h2 class="section-heading">Animasi Perjalanan</h2>
+              <p class="section-subheading">Lihat marker bergerak menyusuri rute terpilih.</p>
+            </div>
+          </div>
+
+          <!-- Status & Progress -->
+          <div class="anim-status-box">
+            <div class="anim-status-header">
+              <span class="status-indicator"></span>
+              <span id="anim-status-text" class="status-text">Belum ada rute</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div id="anim-progress-bar" class="progress-bar-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Metrics Grid -->
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <span class="metric-label">Total Rute</span>
+              <span id="metric-total-dist" class="metric-number">-</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Ditempuh</span>
+              <span id="metric-covered-dist" class="metric-number">0.00 km</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Segmen Aktif</span>
+              <span id="metric-current-segment" class="metric-number">-</span>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="playback-controls">
+            <button id="btn-play" class="btn btn-primary btn-sm flex-1" disabled>
+              <i class="fa-solid fa-play"></i> Mulai
+            </button>
+            <button id="btn-pause" class="btn btn-secondary btn-sm flex-1" disabled>
+              <i class="fa-solid fa-pause"></i> Jeda
+            </button>
+            <button id="btn-reset" class="btn btn-secondary btn-sm">
+              <i class="fa-solid fa-rotate-left"></i>
+            </button>
+          </div>
+
+          <!-- Speed -->
+          <div class="speed-row">
+            <span class="speed-label">Kecepatan:</span>
+            <div class="segmented-control">
+              <button class="btn-speed" data-speed="0.5">0.5x</button>
+              <button class="btn-speed active" data-speed="1">1x</button>
+              <button class="btn-speed" data-speed="2">2x</button>
+              <button class="btn-speed" data-speed="4">4x</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: DETAIL RUTE & STRUKTUR DATA (URUTAN, JARAK RUAS, MATRIX) -->
+        <section class="panel-section">
+          <div class="section-title-row">
+            <div>
+              <h2 class="section-heading">Detail Rute &amp; Jarak</h2>
+              <p class="section-subheading">Urutan kunjungan, jarak tiap ruas, &amp; matriks jarak.</p>
+            </div>
+          </div>
+
+          <div class="tabs-header">
+            <button class="tab-item active" data-tab="tab-logs">Urutan &amp; Jarak Ruas</button>
+            <button class="tab-item" data-tab="tab-matrix">Adjacency Matrix</button>
+          </div>
+
+          <div class="tab-body" id="tab-logs">
+            <div id="algorithm-logs" class="logs-feed">
+              <p class="empty-state">Tambahkan 1 titik awal dan tujuan untuk melihat urutan &amp; jarak tiap ruas.</p>
+            </div>
+          </div>
+
+          <div class="tab-body hidden" id="tab-matrix">
+            <p class="matrix-hint">Jarak Haversine antar node graf (km):</p>
+            <div class="matrix-scroll" id="matrix-container">
+              <!-- Tabel matriks -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Reset / Clear Locations -->
+        <div class="footer-reset">
+          <button id="btn-reset-default" class="btn-text">
+            <i class="fa-solid fa-trash-can"></i> Hapus Semua Titik (Kosongkan)
+          </button>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- Map Area -->
+    <main class="map-container">
+      <div id="map"></div>
+
+      <!-- Picking Mode Banner -->
+      <div id="map-target-banner" class="map-banner hidden">
+        <div class="banner-inner">
+          <span class="banner-pulse"></span>
+          <span class="banner-text">Klik di mana saja pada peta untuk menaruh <strong><span id="target-point-name">Point 1</span></strong></span>
+          <button id="btn-cancel-target" class="banner-close-btn" title="Batal">
+            <i class="fa-solid fa-xmark"></i> Batal
+          </button>
+        </div>
+      </div>
+
+      <!-- Top Route Summary Pill -->
+      <div class="map-overlay-top">
+        <button id="btn-toggle-sidebar" class="map-btn" title="Tampilkan/Sembunyikan Panel">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="route-pill" id="quick-route-summary">
+          <i class="fa-solid fa-route"></i> Tambahkan minimal 2 titik untuk menghitung rute
+        </div>
+      </div>
+
+      <!-- Bottom Hint Pill -->
+      <div class="map-hint-toast">
+        <i class="fa-solid fa-arrows-up-down-left-right"></i> Pin marker di peta bisa langsung digeser (drag)!
+      </div>
+    </main>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <!-- JS (Dipisah sesuai peran: Graf -> Algoritma -> Peta -> UI -> Utama) -->
+  <script src="js/graph.js"></script>
+  <script src="js/algorithms.js"></script>
+  <script src="js/map-controller.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

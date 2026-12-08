@@ -1,0 +1,746 @@
+/* ==========================================================================
+   SIDEBAR.CSS — Tampilan Panel Kontrol di Sebelah Kiri
+   ==========================================================================
+   Ubah file ini jika ingin mengedit tampilan:
+   - Lebar & header sidebar
+   - Kartu daftar titik lokasi (Points)
+   - Kartu pilihan algoritma (Greedy / Optimal TSP)
+   - Panel animasi perjalanan & metrik jarak
+   - Tab Langkah Keputusan & Adjacency Matrix
+   ========================================================================== */
+
+/* Container Sidebar */
+.sidebar {
+  width: 440px;
+  min-width: 380px;
+  max-width: 480px;
+  height: 100%;
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  transition: transform var(--transition-normal);
+  box-shadow: 2px 0 16px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar.collapsed {
+  transform: translateX(-100%);
+  position: absolute;
+}
+
+/* Header & Logo */
+.sidebar-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-sidebar);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1rem;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+}
+
+.brand-info h1 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.brand-info p {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* Isi Sidebar yang Bisa Di-scroll */
+.sidebar-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sidebar-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar-body::-webkit-scrollbar-thumb {
+  background: var(--border-medium);
+  border-radius: 4px;
+}
+
+/* Bagian / Section */
+.panel-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-heading {
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.section-subheading {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+/* ==========================================================================
+   BAGIAN 1: DAFTAR TITIK LOKASI (POINTS)
+   ========================================================================== */
+.points-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 380px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.empty-points-box {
+  background-color: #f8fafc;
+  border: 1.5px dashed var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: 20px 14px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.empty-points-box i {
+  font-size: 1.4rem;
+  color: var(--accent-primary);
+  opacity: 0.8;
+}
+
+.point-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.point-card:hover {
+  border-color: var(--border-medium);
+}
+
+.point-card.active-target {
+  border-color: var(--color-warning);
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.2);
+}
+
+.point-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.point-num-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-xs);
+  background-color: #f1f5f9;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #334155;
+  flex-shrink: 0;
+  border: 1px solid var(--border-subtle);
+}
+
+.point-num-badge.start {
+  background-color: #ecfdf5;
+  color: #059669;
+  border-color: #a7f3d0;
+}
+
+.point-input-wrapper {
+  flex: 1;
+  position: relative;
+}
+
+.point-name-edit {
+  width: 100%;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: inherit;
+  padding: 3px 6px;
+  transition: all var(--transition-fast);
+}
+
+.point-name-edit:hover {
+  background-color: #f8fafc;
+  border-color: var(--border-subtle);
+}
+
+.point-name-edit:focus {
+  background-color: #ffffff;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+  outline: none;
+}
+
+.btn-remove-point {
+  background: none;
+  border: none;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: var(--radius-xs);
+  transition: color var(--transition-fast);
+}
+
+.btn-remove-point:hover {
+  color: var(--color-danger);
+}
+
+.point-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-map-pick {
+  background-color: #f8fafc;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all var(--transition-fast);
+  flex: 1;
+}
+
+.btn-map-pick:hover {
+  background-color: #f1f5f9;
+  color: var(--text-primary);
+  border-color: var(--border-medium);
+}
+
+.btn-map-pick.active {
+  background-color: #fffbeb;
+  border-color: var(--color-warning);
+  color: #b45309;
+  font-weight: 700;
+}
+
+.btn-search-toggle {
+  background-color: #f8fafc;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  padding: 5px 8px;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  font-size: 0.74rem;
+  transition: all var(--transition-fast);
+}
+
+.btn-search-toggle:hover {
+  color: var(--text-primary);
+  border-color: var(--border-medium);
+}
+
+.point-search-panel {
+  display: flex;
+  gap: 6px;
+  background-color: #f8fafc;
+  padding: 4px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+}
+
+.point-search-field {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 0.76rem;
+  padding: 2px 6px;
+  outline: none;
+  font-family: inherit;
+}
+
+.btn-search-submit {
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+}
+
+.btn-search-submit:hover {
+  color: #ffffff;
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.point-coords-meta {
+  font-size: 0.68rem;
+  font-family: var(--font-mono);
+  color: var(--text-tertiary);
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2px;
+}
+
+/* ==========================================================================
+   BAGIAN 2: KARTU PILIHAN ALGORITMA & TOGGLE PULANG
+   ========================================================================== */
+.algo-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.algo-card {
+  position: relative;
+  display: block;
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: all var(--transition-fast);
+}
+
+.algo-card:hover {
+  border-color: var(--border-medium);
+  background-color: #f8fafc;
+}
+
+.algo-card.active {
+  border-color: var(--accent-primary);
+  background-color: #f0f7ff;
+}
+
+.algo-card input[type="radio"] {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  accent-color: var(--accent-primary);
+  width: 16px;
+  height: 16px;
+}
+
+.algo-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-right: 24px;
+}
+
+.algo-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.algo-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.algo-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  background-color: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.algo-badge.secondary {
+  background-color: #f1f5f9;
+  color: var(--text-secondary);
+  border-color: var(--border-subtle);
+}
+
+.algo-desc {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.algo-example {
+  margin-top: 4px;
+  font-size: 0.71rem;
+  color: #1e40af;
+  background-color: #dbeafe;
+  padding: 6px 8px;
+  border-radius: var(--radius-xs);
+  line-height: 1.35;
+}
+
+/* Switch Toggle "Pulang ke Point 1" */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  margin-top: 4px;
+  box-shadow: var(--shadow-xs);
+}
+
+.toggle-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 80%;
+}
+
+.toggle-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.toggle-desc {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  line-height: 1.3;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 38px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #cbd5e1;
+  transition: .2s;
+  border-radius: 22px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .2s;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+input:checked + .slider {
+  background-color: var(--accent-primary);
+}
+
+input:checked + .slider:before {
+  transform: translateX(16px);
+}
+
+/* ==========================================================================
+   BAGIAN 3: KONTROL ANIMASI & METRIK
+   ========================================================================== */
+.anim-status-box {
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: var(--shadow-xs);
+}
+
+.anim-status-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-primary);
+  box-shadow: 0 0 6px rgba(37, 99, 235, 0.4);
+}
+
+.status-text {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 5px;
+  background-color: #e2e8f0;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb, #10b981);
+  transition: width 0.1s linear;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.metric-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: center;
+  box-shadow: var(--shadow-xs);
+}
+
+.metric-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.metric-number {
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+}
+
+.playback-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.speed-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  box-shadow: var(--shadow-xs);
+}
+
+.speed-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.segmented-control {
+  display: flex;
+  gap: 3px;
+  background-color: #f1f5f9;
+  padding: 2px;
+  border-radius: var(--radius-xs);
+}
+
+.btn-speed {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-speed.active {
+  background-color: #ffffff;
+  color: var(--accent-primary);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================================================
+   BAGIAN 4: TAB LOG KEPUTUSAN & TABEL ADJACENCY MATRIX
+   ========================================================================== */
+.tabs-header {
+  display: flex;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.tab-item {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 8px 10px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all var(--transition-fast);
+}
+
+.tab-item.active {
+  color: var(--accent-primary);
+  border-bottom-color: var(--accent-primary);
+}
+
+.tab-body {
+  padding-top: 8px;
+}
+
+.logs-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 180px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.log-bubble {
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--border-medium);
+  padding: 8px 10px;
+  border-radius: var(--radius-xs);
+  font-size: 0.74rem;
+  line-height: 1.45;
+  box-shadow: var(--shadow-xs);
+}
+
+.log-bubble.decision {
+  border-left-color: var(--color-success);
+  background-color: #f0fdf4;
+}
+
+.log-step-tag {
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.matrix-hint {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.matrix-scroll {
+  overflow-x: auto;
+  max-height: 180px;
+  background: #ffffff;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+}
+
+.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+}
+
+.matrix-table th, .matrix-table td {
+  padding: 6px 8px;
+  border: 1px solid var(--border-subtle);
+  text-align: center;
+}
+
+.matrix-table th {
+  background-color: #f8fafc;
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.matrix-table td.dim {
+  color: var(--text-tertiary);
+}
+
+.empty-state {
+  color: var(--text-tertiary);
+  font-size: 0.74rem;
+  text-align: center;
+  padding: 24px 8px;
+}
+
+.footer-reset {
+  text-align: center;
+  padding-top: 4px;
+}

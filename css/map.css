@@ -1,0 +1,246 @@
+/* ==========================================================================
+   MAP.CSS — Tampilan Area Peta, Tombol Melayang, Pin Marker, & Lingkaran Animasi
+   ==========================================================================
+   Ubah file ini jika ingin mengedit tampilan:
+   - Kotak ringkasan rute di atas peta (.route-pill)
+   - Banner instruksi saat klik peta (.map-banner)
+   - Bentuk & warna pin titik P1, P2, P3 (.marker-pin-circle, .marker-tag-label)
+   - Bentuk & warna lingkaran yang bergerak (.traveler-puck, .traveler-halo)
+   ========================================================================== */
+
+/* Container Peta */
+.map-container {
+  flex: 1;
+  position: relative;
+  height: 100%;
+  background-color: #e5e7eb;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+}
+
+/* Tombol & Ringkasan Rute di Pojok Kiri Atas Peta */
+.map-overlay-top {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.map-btn {
+  width: 38px;
+  height: 38px;
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+}
+
+.map-btn:hover {
+  background-color: var(--bg-surface-hover);
+}
+
+.route-pill {
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  padding: 8px 16px;
+  box-shadow: var(--shadow-sm);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Petunjuk Kecil di Pojok Kiri Bawah Peta */
+.map-hint-toast {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  z-index: 999;
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  padding: 6px 14px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Banner Panduan Saat Mode "Set via Peta" Aktif */
+.map-banner {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1001;
+  animation: banner-drop 0.25s ease;
+}
+
+@keyframes banner-drop {
+  from { transform: translate(-50%, -15px); opacity: 0; }
+  to { transform: translate(-50%, 0); opacity: 1; }
+}
+
+.banner-inner {
+  background-color: #ffffff;
+  border: 1.5px solid var(--color-warning);
+  border-radius: var(--radius-full);
+  padding: 8px 16px 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.banner-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-warning);
+  animation: pulse-ring 1.5s infinite;
+}
+
+.banner-text {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.banner-close-btn {
+  background-color: #f1f5f9;
+  border: none;
+  color: var(--text-primary);
+  padding: 4px 8px;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 6px;
+}
+
+.banner-close-btn:hover {
+  background-color: #e2e8f0;
+}
+
+/* ==========================================================================
+   PIN MARKER TITIK LOKASI (P1, P2, P3, ...)
+   ========================================================================== */
+.modern-map-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: grab;
+  user-select: none;
+  pointer-events: auto;
+}
+
+.modern-map-marker:active {
+  cursor: grabbing;
+}
+
+.marker-pin-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #2563eb;
+  border: 2.5px solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modern-map-marker:hover .marker-pin-circle {
+  transform: scale(1.15);
+}
+
+.marker-pin-circle.is-start {
+  background-color: #059669;
+}
+
+.marker-tag-label {
+  margin-top: 4px;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ==========================================================================
+   MARKER LINGKARAN ANIMASI (TRAVELER)
+   ========================================================================== */
+.traveler-puck {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  border: 2.5px solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 0.95rem;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.6), 0 4px 10px rgba(0, 0, 0, 0.25);
+  position: relative;
+  z-index: 1000;
+}
+
+.traveler-halo {
+  position: absolute;
+  top: -7px;
+  left: -7px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: rgba(245, 158, 11, 0.3);
+  animation: pulse-ring 1.6s infinite ease-out;
+  pointer-events: none;
+  z-index: 999;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* Label Jarak Tiap Ruas di Tengah Garis Peta */
+.segment-dist-label {
+  background-color: rgba(255, 255, 255, 0.94);
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+  border-radius: var(--radius-full);
+  padding: 2px 7px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+  pointer-events: none;
+}
