@@ -1,12 +1,3 @@
-/* ==========================================================================
-   BASE.CSS — Pengaturan Dasar, Tema Warna, Font, Layout Utama, & Tombol
-   ==========================================================================
-   Ubah file ini jika ingin mengganti:
-   - Warna tema utama (--bg-app, --accent-primary, dll)
-   - Jenis font (--font-sans, --font-mono)
-   - Bentuk & warna tombol (.btn, .btn-primary, .btn-secondary)
-   ========================================================================== */
-
 :root {
   /* Warna Latar */
   --bg-app: #f8fafc;

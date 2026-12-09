@@ -1,13 +1,3 @@
-/* ==========================================================================
-   MAP.CSS — Tampilan Area Peta, Tombol Melayang, Pin Marker, & Lingkaran Animasi
-   ==========================================================================
-   Ubah file ini jika ingin mengedit tampilan:
-   - Kotak ringkasan rute di atas peta (.route-pill)
-   - Banner instruksi saat klik peta (.map-banner)
-   - Bentuk & warna pin titik P1, P2, P3 (.marker-pin-circle, .marker-tag-label)
-   - Bentuk & warna lingkaran yang bergerak (.traveler-puck, .traveler-halo)
-   ========================================================================== */
-
 /* Container Peta */
 .map-container {
   flex: 1;
@@ -140,9 +130,9 @@
   background-color: #e2e8f0;
 }
 
-/* ==========================================================================
+/* 
    PIN MARKER TITIK LOKASI (P1, P2, P3, ...)
-   ========================================================================== */
+    */
 .modern-map-marker {
   display: flex;
   flex-direction: column;
@@ -193,9 +183,9 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
-/* ==========================================================================
+/* 
    MARKER LINGKARAN ANIMASI (TRAVELER)
-   ========================================================================== */
+    */
 .traveler-puck {
   width: 34px;
   height: 34px;

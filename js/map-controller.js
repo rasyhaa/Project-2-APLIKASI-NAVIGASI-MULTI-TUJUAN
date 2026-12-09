@@ -1,15 +1,3 @@
-/**
- * ============================================================================
- * MAP-CONTROLLER.JS — Pengendali Peta Leaflet, Marker, Garis Rute, & Animasi
- * ============================================================================
- * File ini khusus mengatur semua hal yang muncul di atas peta:
- * 1. Menampilkan peta OpenStreetMap via Leaflet.
- * 2. Membuat, memperbarui, & menggeser pin marker titik (P1, P2, P3, ...).
- * 3. Menggambar garis rute (Polyline) antar titik.
- * 4. Menjalankan animasi lingkaran traveler yang bergerak mulus di sepanjang rute.
- * ============================================================================
- */
-
 class MapController {
   constructor(mapElementId, callbacks = {}) {
     this.mapElementId = mapElementId;
@@ -81,9 +69,7 @@ class MapController {
     document.getElementById(this.mapElementId).style.cursor = cursorStyle;
   }
 
-  // ==========================================================================
   // PENGELOLAAN MARKER TITIK DI PETA
-  // ==========================================================================
   syncMarkers(points) {
     this.activePoints = points;
     const activeIds = points.map(p => p.id);
@@ -192,9 +178,7 @@ class MapController {
     marker.bindPopup(content);
   }
 
-  // ==========================================================================
   // MENGGAMBAR GARIS RUTE & JARAK TIAP RUAS DI PETA
-  // ==========================================================================
   renderRoutePolyline(route, totalDistanceKm, points) {
     this.activeRoute = route;
     this.activePoints = points;
@@ -264,9 +248,7 @@ class MapController {
     this.segmentLabelLayerGroup.clearLayers();
   }
 
-  // ==========================================================================
   // ANIMASI PERGERAKAN MARKER LINGKARAN (TRAVELER)
-  // ==========================================================================
   setSpeedMultiplier(speed) {
     this.animationState.speedMultiplier = speed;
   }

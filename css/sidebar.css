@@ -114,9 +114,9 @@
   line-height: 1.35;
 }
 
-/* ==========================================================================
+/* 
    BAGIAN 1: DAFTAR TITIK LOKASI (POINTS)
-   ========================================================================== */
+ */
 .points-stack {
   display: flex;
   flex-direction: column;
@@ -337,9 +337,9 @@
   padding: 0 2px;
 }
 
-/* ==========================================================================
+/* 
    BAGIAN 2: KARTU PILIHAN ALGORITMA & TOGGLE PULANG
-   ========================================================================== */
+    */
 .algo-options {
   display: flex;
   flex-direction: column;
@@ -506,9 +506,9 @@ input:checked + .slider:before {
   transform: translateX(16px);
 }
 
-/* ==========================================================================
+/* 
    BAGIAN 3: KONTROL ANIMASI & METRIK
-   ========================================================================== */
+    */
 .anim-status-box {
   background-color: #ffffff;
   border: 1px solid var(--border-subtle);
@@ -635,9 +635,9 @@ input:checked + .slider:before {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
-/* ==========================================================================
+/* 
    BAGIAN 4: TAB LOG KEPUTUSAN & TABEL ADJACENCY MATRIX
-   ========================================================================== */
+    */
 .tabs-header {
   display: flex;
   border-bottom: 1px solid var(--border-subtle);

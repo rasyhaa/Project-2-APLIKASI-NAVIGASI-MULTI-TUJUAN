@@ -1,16 +1,3 @@
-/**
- * ============================================================================
- * UI.JS — Pengatur Tampilan Panel Sidebar, Tabel Matriks, Log, & Cari Alamat
- * ============================================================================
- * File ini khusus bertugas memperbarui elemen HTML di layar:
- * 1. Menampilkan daftar kartu titik (atau pesan kosong saat awal dibuka).
- * 2. Menampilkan Adjacency Matrix dalam bentuk tabel HTML.
- * 3. Menampilkan Log Langkah Keputusan algoritma.
- * 4. Mengupdate angka metrik animasi & status perjalanan.
- * 5. Mencari koordinat tempat dari nama alamat menggunakan OpenStreetMap.
- * ============================================================================
- */
-
 class UIManager {
   /**
    * Merender daftar kartu titik di panel kiri

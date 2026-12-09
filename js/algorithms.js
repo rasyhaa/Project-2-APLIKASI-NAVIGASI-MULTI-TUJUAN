@@ -1,18 +1,3 @@
-/**
- * ============================================================================
- * ALGORITHMS.JS — Dua Metode Rute (Sesuai Urutan & Otomatis Greedy)
- * ============================================================================
- * File ini khusus berisi algoritma untuk menentukan urutan kunjungan titik:
- * 1. solveSequentialOrder():
- *    Sesuai Urutan — Titik tujuan dikunjungi persis sesuai urutan yang
- *    dimasukkan pengguna (P1 -> P2 -> P3 -> ...).
- * 2. solveGreedyNearestNeighbor():
- *    Otomatis (Greedy Algorithm) — Urutan input diabaikan. Dari posisi saat
- *    ini, aplikasi selalu memilih tujuan paling dekat yang belum dikunjungi,
- *    lalu mengulanginya sampai semua tujuan dikunjungi.
- * ============================================================================
- */
-
 const RouteAlgorithms = {
   /**
    * CARA 1: SESUAI URUTAN (Sequential / Urutan Input Pengguna)

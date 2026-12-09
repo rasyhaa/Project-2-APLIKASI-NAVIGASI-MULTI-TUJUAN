@@ -1,15 +1,3 @@
-/**
- * ============================================================================
- * GRAPH.JS — Struktur Data Graf & Perhitungan Jarak (Haversine + Matrix)
- * ============================================================================
- * File ini khusus berisi logika dasar Struktur Data Graf:
- * 1. Menghitung jarak fisik antara dua titik koordinat (Latitude, Longitude)
- *    menggunakan rumus Haversine (dalam satuan Kilometer).
- * 2. Menyusun Adjacency Matrix (Matriks Ketetanggaan) yang menyimpan jarak
- *    antar semua titik (Node/Vertex).
- * ============================================================================
- */
-
 const GraphUtils = {
   /**
    * Menghitung jarak garis lengkung permukaan bumi antara 2 koordinat (km).

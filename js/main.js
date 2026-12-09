@@ -1,14 +1,3 @@
-/**
- * ============================================================================
- * MAIN.JS — Pengendali Utama Aplikasi (State & Event Listeners)
- * ============================================================================
- * File ini adalah "otak penghubung" yang menyatukan seluruh file lainnya:
- * - Mengelola daftar titik lokasi (this.points)
- * - Menghubungkan tombol-tombol UI dengan MapController, UIManager,
- *   GraphUtils (graph.js), dan RouteAlgorithms (algorithms.js)
- * ============================================================================
- */
-
 class RouteApp {
   constructor() {
     this.points = [];
@@ -125,9 +114,7 @@ class RouteApp {
     });
   }
 
-  // ==========================================================================
   // AKSI PENGGUNA PADA TITIK LOKASI
-  // ==========================================================================
   addNewPoint() {
     const isFirst = this.points.length === 0;
     const center = this.mapCtrl.getCenter();
@@ -201,9 +188,8 @@ class RouteApp {
     this.mapCtrl.updateLivePolyline(this.calculatedRoute);
   }
 
-  // ==========================================================================
+
   // MODE KLIK PETA & CARI ALAMAT
-  // ==========================================================================
   activatePickingMode(pointId) {
     if (this.activePickingPointId === pointId) {
       this.cancelPickingMode();
@@ -250,9 +236,8 @@ class RouteApp {
     }
   }
 
-  // ==========================================================================
+
   // PERHITUNGAN RUTE MENGGUNAKAN ALGORITHMS.JS
-  // ==========================================================================
   computeRoute() {
     if (this.points.length < 2) {
       this.calculatedRoute = null;
