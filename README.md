@@ -79,7 +79,7 @@ Project_Rute_Strukdat/
     └── main.js                # Pengendali utama (RouteApp) yang menghubungkan semua modul
 ```
 
-### Ringkasan Peran File JavaScript
+### Ringkasan File JavaScript
 
 | File | Simbol Utama | Fungsi |
 | :--- | :--- | :--- |
@@ -127,8 +127,7 @@ Catatan: Koneksi internet diperlukan saat menjalankan aplikasi untuk memuat tile
 
 ---
 
-## Panduan Penggunaan Singkat
-
+## Panduan
 1. Klik tombol **+ Tambah** (atau **Tambah Titik Pertama**) untuk membuat `P1` sebagai Titik Awal, lalu tambahkan titik-titik tujuan berikutnya (`P2`, `P3`, dan seterusnya).
 2. Atur nama dan posisi masing-masing titik menggunakan tombol **Set via Peta**, ikon pencarian alamat, atau dengan menggeser pin langsung di peta.
 3. Pilih metode rute pada bagian **Cara Menjalankan Rute**:
@@ -136,3 +135,5 @@ Catatan: Koneksi internet diperlukan saat menjalankan aplikasi untuk memuat tile
    - **2. Otomatis (Greedy Algorithm)**
 4. Klik **Tampilkan Rute** untuk melihat garis rute, urutan kunjungan, jarak tiap ruas, dan total jarak pada peta maupun panel **Urutan & Jarak Ruas**.
 5. Klik tombol **Mulai** pada bagian **Animasi Perjalanan** untuk melihat simulasi pergerakan menyusuri rute.
+
+## Link Google Drive Dokumentasi : https://drive.google.com/drive/folders/1fo6NxZZIk_XUSq2iOCYJfNLtCXy7Nc06?usp=sharing 
