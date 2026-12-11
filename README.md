@@ -36,6 +36,18 @@ Untuk kedua metode tersebut, aplikasi menampilkan:
 
 ---
 
+## Dokumentasi Tampilan Aplikasi
+
+### Metode Sesuai Urutan Titik
+
+![Tampilan metode sesuai urutan titik](dokumentasi/Urutan.png)
+
+### Metode Otomatis (Greedy Algorithm)
+
+![Tampilan metode Greedy](dokumentasi/Greedy.png)
+
+---
+
 ## Teknologi yang Digunakan
 
 - **HTML5 & CSS3** (Vanilla CSS modular tanpa framework eksternal)
@@ -81,14 +93,7 @@ Project_Rute_Strukdat/
 
 ## Konsep Struktur Data & Algoritma
 
-### 1. Representasi Graf dan Rumus Haversine
-Setiap lokasi direpresentasikan sebagai simpul (*node*/*vertex*) dengan atribut koordinat `(lat, lng)`. Bobot sisi (*edge*) antar dua simpul dihitung menggunakan rumus jarak **Haversine** pada permukaan bola bumi ($R = 6371\text{ km}$):
-
-$$a = \sin^2\left(\frac{\Delta\phi}{2}\right) + \cos(\phi_1)\cos(\phi_2)\sin^2\left(\frac{\Delta\lambda}{2}\right)$$
-$$c = 2 \cdot \operatorname{atan2}\left(\sqrt{a}, \sqrt{1-a}\right)$$
-$$d = R \cdot c$$
-
-### 2. Perbandingan Dua Metode Rute
+### 1. Perbandingan Dua Metode Rute
 - **Sesuai Urutan Titik (`O(N)`)**: Mengikuti indeks array `points` dari `0` sampai `N - 1` sesuai urutan input pengguna.
 - **Otomatis / Greedy Nearest Neighbor (`O(N^2)`)**: Dimulai dari `points[0]`, lalu pada setiap iterasi mencari kandidat pada daftar titik yang belum dikunjungi dengan nilai `getDistanceBetween(current, candidate)` terkecil sampai daftar tersebut habis.
 
